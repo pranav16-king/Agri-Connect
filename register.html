@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriConnect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex flex-col text-white font-[Montserrat] relative overflow-hidden">
+  <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-[-1]">
+    <source src="img/new.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <!-- Transparent Header -->
+  <header class="fixed w-full top-0 left-0 z-50 bg-white/5 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center ">
+      <h1 class="text-xl font-bold logo-heading">
+        <img src="img/agricultural_logo-.png" alt="AgriConnect logo" class="inline-logo">
+        Agri Connect
+      </h1>
+      <nav class="flex gap-6">
+        <a href="/" class="hover:text-sky-300">Home</a>
+        <a href="/login1.html" class="hover:text-sky-300">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <style>
+    .logo-heading {
+      display: flex;
+      align-items: center;
+      /* vertically center image with text */
+      gap: 2px;
+      /* space between logo and text */
+    }
+
+    .inline-logo {
+      height: 80px;
+      /* match text height */
+      width: auto;
+      /* keep original aspect ratio */
+      vertical-align: middle;
+    }
+  </style>
+  <!-- Register Form -->
+  <main class="flex-1 flex justify-center items-center px-4 pt-28">
+    <div class="bg-white/10 backdrop-blur-md rounded-xl shadow-lg p-8 w-full max-w-md border border-white/20">
+      <h2 class="text-2xl font-bold text-center mb-6">Create an Account</h2>
+
+      <form action="/register" method="POST" class="space-y-4">
+        <div>
+          <label class="block mb-1 text-sm font-semibold">Full Name</label>
+          <input type="text" name="full_name" id="full_name" required
+            class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 focus:ring-2 focus:ring-sky-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block mb-1 text-sm font-semibold">Email</label>
+          <input type="email" name="email" required
+            class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 focus:ring-2 focus:ring-sky-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block mb-1 text-sm font-semibold">Password</label>
+          <input type="password" name="password" required
+            class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 focus:ring-2 focus:ring-sky-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block mb-1 text-sm font-semibold">Confirm Password</label>
+          <input type="password" name="confirm_password" required
+            class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 focus:ring-2 focus:ring-sky-400 outline-none">
+        </div>
+        <div>
+          <label class="block mb-1 text-sm font-semibold">Select an Option</label>
+          <select id="choices" name="choices" required
+            class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 focus:ring-2 focus:ring-sky-400 outline-none appearance-none text-black">
+            <option value="" disabled selected>-- Choose Option --</option>
+            <option value="Buyer/seller">Buyer/Seller</option>
+            <option value="Admin">Admin</option>
+            <option value="Admin">Farmer</option>
+            <option value="Admin">Transpotation</option>
+          </select>
+        </div>
+        <button type="submit"
+          class="w-full py-2 mt-4 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:scale-105 transition font-semibold">
+          Register
+        </button>
+      </form>
+
+      <p class="text-center text-sm mt-4">
+        Already have an account?
+        <a href="/login1.html" class="text-sky-300 hover:underline">Login</a>
+      </p>
+    </div>
+  </main>
+
+</body>
+
+</html>

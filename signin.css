@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background-image: url("/static/Image/Water2.jpg"); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Navbar  */
+.navbar {
+  width: 100%;
+background: none;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  background: #4cafef;
+  color: #000;
+}
+/* Transparent form container */
+.signin-container {
+  background: rgba(255, 255, 255, 0); /* fully transparent */
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: none;
+  width: 350px;
+  text-align: center;
+}
+
+/* Form heading */
+.signin-form h2 {
+  margin-bottom: 30px;
+  color: white; /* text visible on background */
+  text-shadow: 1px 1px 5px black;
+}
+
+/* Input groups */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+  width: 100%; /* same width as button */
+}
+
+.input-group i {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  color: white;
+  text-shadow: 1px 1px 5px black; /* make icon visible */
+}
+
+.input-group input {
+  background: rgba(255, 255, 255, 0.7); /* light transparent for readability */
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  box-sizing: border-box; /* include padding in width */
+  color: #333;
+}
+
+/* Sign In button */
+.signin-form button {
+  width: 100%;
+  padding: 10px 40px;
+  border: none;
+  background-color: #1a73e8;
+  color: white;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: block;
+   margin: 0 auto 10px auto; 
+}
+
+.signin-form button:hover {
+  background-color: #1669c1;
+}
+
+/* Sign up link */
+.signup-link {
+  margin-top: 15px;
+  font-size: 14px;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+}
+
+.signup-link a {
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive for small screens */
+@media (max-width: 400px) {
+  .signin-container {
+    width: 90%;
+    padding: 20px;
+  }
+}
+.main-content {
+  flex: 1;  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 70px; 
+}

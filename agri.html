@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect: Your Farming Partner</title>
+    <link rel="icon" type="image/svg+xml" href="img/plant.svg">
+    <link rel="stylesheet" href="agri.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <div class="mainwrap-a">
+    <style>
+        /* CSS for the header */
+        .agri-header {
+            background-color: #228B22; /* Forest Green - a color related to agriculture, representing growth and nature */
+            height: auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .agri-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .agri-logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .agri-nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .agri-nav li {
+            margin: 0 15px;
+        }
+        
+        .agri-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .agri-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #f0f0f0;
+            transform: scale(0.95); /* Zoom out effect */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .agri-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: #FFD700; /* Gold underline for sliding animation */
+            transition: all 0.3s ease;
+        }
+        
+        .agri-nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .agri-nav .cart-link {
+            position: relative;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff5722;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            display: none;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .agri-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .agri-btn {
+            background: none;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            margin: 0 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .agri-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .agri-btn:hover::before {
+            left: 100%;
+        }
+        
+        .agri-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .agri-btn i {
+            font-size: 16px;
+        }
+        
+       
+    </style>
+</head>
+<body>
+    <header class="agri-header" id="agri-header">
+        <div class="agri-logo">
+            <span class="brand">AgriConnect</span>
+        </div>
+        <nav class="agri-nav">
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('farmer-sell')">Farmer-Sell</a></li>
+            <li><a href="#" onclick="showSection('crops-seeds')">Crops & Seeds</a></li>
+            <li><a href="#" onclick="showSection('marketplace')">Marketplace</a></li>
+            <li><a href="#" onclick="showSection('farmer-stories')">Farmer Stories</a></li>
+            <li><a href="#" onclick="showSection('smart-farming')">Smart Farming</a></li>
+            <li><a href="#" onclick="showSection('weather')">Weather Forecast</a></li>
+            <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+            <li>
+                <a href="#" onclick="showSection('cart')" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartBadge" class="cart-badge">0</span>
+                </a>
+            </li>
+            <li><a href="login.html" class="log-btn">Login</a></li>
+        </nav>
+        <div class="agri-actions">
+            <button class="agri-btn search-btn" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="agri-btn location-btn" aria-label="Location">
+                <i class="fas fa-map-marker-alt"></i>
+            </button>
+            <button class="agri-btn schemes-btn">Govt. Schemes</button>
+        </div>
+    </header>
+
+
+
+
+        
+        <nav class="sidenav-a" id="sidenav-a">
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('marketplace')">Marketplace</a>
+            <a href="#" onclick="showSection('weather')">Weather</a>
+            <a href="#" onclick="showSection('contact')">Contact</a>
+            <a href="#" onclick="showSection('smart-farming')">Smart Farming</a>
+            <li><a href="login.html" class="log-btn" style="    --h: 40px;"> ...Login </a></li>
+
+            <button class="sidenav-btn-a">Govt. Schemes</button>
+        </nav>
+        <script src="script.js"></script>
+        <main style="min-height: 350px;">
+            <section id="home" class="section active">
+                <section class="section-search">
+                    <div class="container-a">
+                        <div class="banner">
+                            <div class="search-box">
+                                <div class="banner-header text-center">
+                                    <h1 id="findDoctors">Find Agricultural Products & Services</h1>
+                                </div>
+                                <form id="searchForm">
+                                    <div class="search-location">
+                                        <select class="form-input" name="city" id="citySelect"
+                                            aria-label="Select Region">
+                                            <option value="">Select Region</option>
+                                            <option value="north">North India</option>
+                                            <option value="south">South India</option>
+                                            <option value="east">East India</option>
+                                            <option value="west">West India</option>
+                                        </select>
+                                    </div>
+                                    <div class="search-location">
+                                        <select class="form-input" name="specialty" id="specialtySelect" required
+                                            aria-label="Select Product Type">
+                                            <option value="">Select Product Type</option>
+                                            <option value="grains">Grains</option>
+                                            <option value="vegetables">Vegetables</option>
+                                            <option value="fruits">Fruits</option>
+                                            <option value="dairy">Dairy</option>
+                                            <option value="equipment">Equipment</option>
+                                            <option value="services">Farm Services</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="search-btn" aria-label="Search">
+                                        <i class="fas fa-search"> Search</i>
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="icon-row">
+                                <div class="icon-col">
+                                    <div class="icon-box">
+                                        <figure><i class="fas fa-users"></i></figure>
+                                        <span>Farmers</span>
+                                    </div>
+                                </div>
+                                <div class="icon-col">
+                                    <div class="icon-box">
+                                        <figure><i class="fas fa-tractor"></i></figure>
+                                        <span>Farms</span>
+                                    </div>
+                                </div>
+                                <div class="icon-col">
+                                    <div class="icon-box">
+                                        <figure><i class="fas fa-shopping-basket"></i></figure>
+                                        <span>Buy Products</span>
+                                    </div>
+                                </div>
+                                <div class="icon-col">
+                                    <div class="icon-box">
+                                        <figure><i class="fas fa-lightbulb"></i></figure>
+                                        <span>Expert Advice</span>
+                                    </div>
+                                </div>
+                                <div class="icon-col">
+                                    <div class="icon-box">
+                                        <figure><i class="fas fa-globe"></i></figure>
+                                        <span>International Trade</span>
+                                    </div>
+                                </div>
+                                <div class="icon-col">
+                                    <div class="icon-box">
+                                        <figure><i class="fas fa-flask"></i></figure>
+                                        <span>Soil Testing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="section-specialties">
+                    <div class="container">
+                        <div class="row" style="position: relative; left: 52px;">
+                            <div class="col-excel">
+                                <h2 class="section-title">Agricultural Specialties</h2>
+                                <div class="excel-grid">
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-leaf"></i></figure>
+                                            <span>Crop Management</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-cow"></i></figure>
+                                            <span>Livestock Farming</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-water"></i></figure>
+                                            <span>Irrigation Systems</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-seedling"></i></figure>
+                                            <span>Organic Farming</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-tractor"></i></figure>
+                                            <span>Farm Machinery</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-chart-line"></i></figure>
+                                            <span>Market Analysis</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-cloud-sun"></i></figure>
+                                            <span>Agro-Climatology</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-dollar-sign"></i></figure>
+                                            <span>Agricultural Finance</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-truck-moving"></i></figure>
+                                            <span>Supply Chain</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-bug"></i></figure>
+                                            <span>Pest Management</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-hand-holding-water"></i></figure>
+                                            <span>Water Conservation</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-tree"></i></figure>
+                                            <span>Forestry & Agroforestry</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-fish"></i></figure>
+                                            <span>Aquaculture</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-tractor"></i></figure>
+                                            <span>Precision Farming</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-globe-americas"></i></figure>
+                                            <span>Global Agriculture</span>
+                                        </div>
+                                    </div>
+                                    <div class="excel-col">
+                                        <div class="spec-box">
+                                            <figure><i class="fas fa-warehouse"></i></figure>
+                                            <span>Post-Harvest Tech</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <span class="section-btn">View More</span>
+                                </div>
+                            </div>
+                            <div class="col-tabs" style="    position: relative; left: 52px;">
+                                <div class="tabs">
+                                    <ul class="tab-list">
+                                        <li class="tab-link active" data-tab="tab1"><i class="fas fa-leaf"></i>
+                                            <span>Sustainable Practices</span>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content active" id="tab1">
+                                        <div class="tab-grid">
+                                            <div class="tab-box"><i class="fas fa-recycle"></i><span>Crop
+                                                    Rotation</span></div>
+                                            <div class="tab-box"><i class="fas fa-tint"></i><span>Water
+                                                    Conservation</span></div>
+                                            <div class="tab-box"><i class="fas fa-bug"></i><span>Natural Pest
+                                                    Control</span></div>
+                                            <div class="tab-box"><i class="fas fa-flask"></i><span>Soil Health</span>
+                                            </div>
+                                            <div class="tab-box"><i class="fas fa-solar-panel"></i><span>Renewable
+                                                    Energy</span></div>
+                                            <div class="tab-box"><i class="fas fa-tree"></i><span>Agroforestry</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bring-section">
+                    <div class="about-section">
+                        <div class="container-a">
+                            <div class="about-content">
+                                <div class="about-text">
+                                    <h2 class="about-title">Bringing Modern Agricultural Practices To India</h2>
+                                    <h1 class="about-headline">Your Trusted Partner in Farming & Prosperity</h1>
+                                    <p id="aboutP1">
+                                        AgriConnect is dedicated to empowering farmers across India with cutting-edge
+                                        agricultural techniques and sustainable practices. We aim to bridge the gap
+                                        between traditional farming and modern innovations, ensuring higher yields,
+                                        better resource management, and increased farmer income. Our network connects
+                                        farmers with experts, resources, and markets.
+                                    </p>
+                                    <div class="year-phone">
+                                        <div class="exp">10+ <span>Years <span>Experience</span></span></div>
+                                        <div class="phone"><span>Call for Expert Advice</span> 1800-AGRI-PRO</div>
+                                    </div>
+                                    <span class="section-btn show-mobile">Connect with Experts</span>
+                                </div>
+                                <div class="about-image">
+                                    <img src="img/agricultural   banner.webp" alt="Modern farming equipment" width="400"
+                                        height="593">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="container-b">
+                            <div class="about-content">
+                                <div class="about-image">
+                                    <img src="img/poster.avif" alt="Farmer and agricultural expert" width="400"
+                                        height="601">
+                                </div>
+                                <div class="about-text">
+                                    <h2 class="about-title">Transforming Agriculture Nationwide</h2>
+                                    <h1 class="about-headline">Empowering Farmers with Technology, Expertise, and
+                                        Evidence-Based Solutions</h1>
+                                    <p id="aboutP2">
+                                        AgriConnect operates across multiple states, reaching millions of farmers each
+                                        year with the mission of transforming Indian agriculture. By integrating
+                                        advanced technologies and evidence-based protocols, we work to raise
+                                        agricultural standards and ensure sustainable farming practices. Our
+                                        comprehensive support system spans across all farming domains, from crop
+                                        management and soil health to modern irrigation and post-harvest practices,
+                                        enabling farmers to maximize productivity and profitability. </p>
+                                    <p id="aboutP2">
+                                        AgriConnect operates across various states, reaching millions of farmers
+                                        annually. We focus on raising agricultural standards through advanced
+                                        technologies and evidence-based protocols, offering comprehensive support across
+                                        all farming domains. Our team of agricultural scientists and field experts work
+                                        tirelessly to provide tailored solutions and training programs.
+                                    </p>
+                                    <p id="aboutP2">
+                                        Behind AgriConnect’s impact is a dedicated team of agricultural scientists and
+                                        field experts who design tailored solutions for diverse farming challenges.
+                                        Behind AgriConnect’s impact is a dedicated team of agricultural scientists and
+                                        field experts who design tailored solutions for diverse farming challenges.
+                                        Behind AgriConnect’s impact is a dedicated team of agricultural scientists and
+                                        field experts who design tailored solutions for diverse farming challenges.
+                                        Behind AgriConnect’s impact is a dedicated team of agricultural scientists and
+                                        field experts who design tailored solutions for diverse farming challenges.
+                                        Through personalized training programs, workshops, and on-ground assistance, we
+                                        empower farmers with practical knowledge and the latest innovations. This
+                                        farmer-first approach not only improves yields but also strengthens resilience,
+                                        making agriculture more adaptive to market demands and environmental changes.
+                                    </p>
+                                    <div class="year-phone">
+                                        <div class="exp">10+ <span>Years <span>Experience</span></span></div>
+                                        <div class="phone"><span>Call for Expert Advice</span> 1800-AGRI-PRO</div>
+                                    </div>
+                                    <span class="section-btn show-mobile">Connect with Experts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="counter-section">
+                    <div class="container">
+                        <div class="row counter-row">
+                            <div class="counter-col">
+                                <div><i class="fas fa-users fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="50000">0</span> +</h2>
+                                    <h3 class="name">Farmers Served</h3>
+                                </div>
+                            </div>
+                            <div class="counter-col">
+                                <div><i class="fas fa-map-marked-alt fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="15">0</span> +</h2>
+                                    <h3 class="name">Regions Covered</h3>
+                                </div>
+                            </div>
+                            <div class="counter-col">
+                                <div><i class="fas fa-tractor fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="100000">0</span> +</h2>
+                                    <h3 class="name">Acres Cultivated</h3>
+                                </div>
+                            </div>
+                            <div class="counter-col">
+                                <div><i class="fas fa-seedling fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="5000">0</span> +</h2>
+                                    <h3 class="name">Organic Farms</h3>
+                                </div>
+                            </div>
+                            <div class="counter-col">
+                                <div><i class="fas fa-chart-bar fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="20">0</span>%</h2>
+                                    <h3 class="name">Yield Increase</h3>
+                                </div>
+                            </div>
+                            <div class="counter-col">
+                                <div><i class="fas fa-handshake fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="1000">0</span> +</h2>
+                                    <h3 class="name">Partnerships</h3>
+                                </div>
+                            </div>
+                            <div class="counter-col">
+                                <div><i class="fas fa-graduation-cap fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="5000">0</span> +</h2>
+                                    <h3 class="name">Training Programs</h3>
+                                </div>
+                            </div>
+                            <div class="counter-col">
+                                <div><i class="fas fa-comments fa-3x"></i></div>
+                                <div>
+                                    <h2 class="counter-number"><span class="number" data-count="200">0</span> +</h2>
+                                    <h3 class="name">Agri-Experts</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section id="farmer-sell" class="section">
+                <div class="main-container">
+                    <div class="content-flex">
+                        <div class="details-section">
+                            <div class="details-card">
+                                <h3 class="details-title">Product Listing Guidelines</h3>
+                                <p>
+                                    Welcome to AgriConnect's Farmer-Sell platform! Here, you can easily list your fresh
+                                    produce and agricultural products directly to buyers. Ensure your listings are
+                                    accurate and include high-quality images.
+                                </p>
+                                <ul class="details-list">
+                                    <li><b>Product Quality:</b> Only fresh, high-quality produce.</li>
+                                    <li><b>Accurate Details:</b> Provide correct weight, quantity, and type.</li>
+                                    <li><b>Clear Images:</b> Upload clear photos of your product.</li>
+                                    <li><b>Fair Pricing:</b> Set competitive and fair market prices.</li>
+                                    <li><b>Timely Delivery:</b> Be prepared for prompt delivery or pickup.</li>
+                                    <li><b>Contact Info:</b> Keep your contact details updated for buyers.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <div class="header" style="border-radius: 34px;">
+                                <h2><b>List Your</b> Produce</h2>
+                            </div>
+                            <div class="form-container">
+                                <form class="product-listing-form" id="productListingForm" autocomplete="off">
+                                    <fieldset>
+                                        <legend class="screen-reader">
+                                            <h3>Product Details</h3>
+                                        </legend>
+                                        <div class="fields-container">
+                                            <div class="form-field required">
+                                                <label for="productImage">Product Image <span
+                                                        class="required">*</span></label>
+                                                <input class="form-select" type="file" id="productImage"
+                                                    name="productImage" accept="image/*" required />
+                                                <div id="imagePreview" class="image-preview"></div>
+                                            </div>
+                                            <div class="form-field required">
+                                                <label for="productName">Product Name <span
+                                                        class="required">*</span></label>
+                                                <input class="form-select" type="text" id="productName"
+                                                    name="productName" required />
+                                            </div>
+                                            <div class="form-field required">
+                                                <label for="productType">Product Type <span
+                                                        class="required">*</span></label>
+                                                <select class="form-select" name="productType" id="productType"
+                                                    required>
+                                                    <option value="">Select Type</option>
+                                                    <option value="Grains">Grains</option>
+                                                    <option value="Vegetables">Vegetables</option>
+                                                    <option value="Fruits">Fruits</option>
+                                                    <option value="Dairy">Dairy</option>
+                                                    <option value="Spices">Spices</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-field required">
+                                                <label for="productQuantity">Quantity <span
+                                                        class="required">*</span></label>
+                                                <input class="form-select" type="number" id="productQuantity"
+                                                    name="productQuantity" min="0.1" step="0.1" required />
+                                                <select class="form-select" id="quantityUnit" name="quantityUnit"
+                                                    style="width: auto; margin-top: 5px;">
+                                                    <option value="kg">kg</option>
+                                                    <option value="quintal">quintal</option>
+                                                    <option value="ton">ton</option>
+                                                    <option value="dozen">dozen</option>
+                                                    <option value="liter">liter</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-field required">
+                                                <label for="productPrice">Price (per unit) <span
+                                                        class="required">*</span></label>
+                                                <input class="form-select" type="number" id="productPrice"
+                                                    name="productPrice" min="0.01" step="0.01" required />
+                                                <span style="margin-left: 5px;">₹</span>
+                                            </div>
+                                            <div class="form-field required">
+                                                <label for="productLocation">Location <span
+                                                        class="required">*</span></label>
+                                                <input class="form-select" type="text" id="productLocation"
+                                                    name="productLocation" required />
+                                            </div>
+                                            <div class="form-field required">
+                                                <label for="farmerContact">Contact Number <span
+                                                        class="required">*</span></label>
+                                                <input class="form-select" type="tel" id="farmerContact"
+                                                    name="farmerContact" required pattern="[0-9]{10}"
+                                                    title="Please enter a 10-digit phone number" />
+                                            </div>
+                                            <div class="form-field">
+                                                <label for="analysisResult">AI Analysis</label>
+                                                <input class="form-select" type="text" id="analysisResult"
+                                                    name="analysisResult" readonly
+                                                    value="Upload image for analysis..." />
+                                            </div>
+                                            <div class="form-field">
+                                                <input type="checkbox" id="confirmListing" name="confirmListing"
+                                                    required />
+                                                <label for="confirmListing">I confirm the details are accurate and I
+                                                    wish to list this product.</label>
+                                            </div>
+                                            <div class="form-submit">
+                                                <button type="submit" class="submit-btn">List Product for Sale</button>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </form>
+                                <div id="listingMsg" style="text-align:center; color:green; margin-top:10px;"></div>
+                            </div>
+                            <div class="disclaimer">
+                                <p>*Disclaimer: All product listings are subject to review and verification by
+                                    AgriConnect.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2 style="text-align: center; margin-top: 40px; color: #4CAF50;">Available Products</h2>
+                <div class="marketplace-grid" id="marketplaceGrid"></div>
+            </section>
+
+            <section id="crops-seeds" class="section">
+                <div class="slider" id="slider"></div>
+                <div class="controls">
+                    <button id="prevBtn">&#8678; Prev</button>
+                    <button id="nextBtn">Next &#8680;</button>
+                </div>
+            </section>
+
+            <section id="marketplace" class="section">
+                <h1>Agricultural Marketplace</h1>
+                <div class="search-bar-c">
+                    <input type="text" id="productSearch" placeholder="Search products..." oninput="filterProducts()">
+                </div>
+                <div class="marketplace-grid" id="marketplaceProductsGrid"></div>
+            </section>
+
+            <section id="cart" class="section ">
+                <h1>Your Cart</h1>
+                <div id="cartItems"></div>
+                <div id="cartTotal"></div>
+            </section>
+
+            <section id="weather" class="section">
+                <h2>Weather Forecast for Farming</h2>
+                <p>Stay updated with crucial weather information for your crops.</p>
+                <div class="weather-container">
+                    <div class="weather-card">
+                        <h3><i class="fas fa-cloud-sun"></i> Current Weather</h3>
+                        <p id="currentTemp">Temperature: --°C</p>
+                        <p id="currentCondition">Condition: Loading...</p>
+                        <p id="currentHumidity">Humidity: --%</p>
+                    </div>
+                    <div class="weather-card">
+                        <h3><i class="fas fa-cloud-showers-heavy"></i> Rainfall Prediction</h3>
+                        <p id="rainfallToday">Today: -- mm</p>
+                        <p id="rainfallWeek">Next 7 Days: -- mm</p>
+                    </div>
+                    <div class="weather-card">
+                        <h3><i class="fas fa-wind"></i> Wind & Soil</h3>
+                        <p id="windSpeed">Wind Speed: -- km/h</p>
+                        <p id="soilMoisture">Soil Moisture: --%</p>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.408410687068!2d75.3002934746996!3d19.87616598151186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdb9827a18a8e0b%3A0xb44d5b785b7a4c18!2sAurangabad%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1730990000000!5m2!1sen!2sin" 
+                        width="100%" height="380" frameborder="0" style="border:0;" allowfullscreen=""></iframe>
+                </div>
+            </section>
+
+            <section id="contact" class="section">
+                <section class="contact-section -a">
+                    <div class="animated-bg -a"></div>
+                    <div class="contact-container -a">
+                        <div class="contact-header -a">
+                            <div class="hospital-symbol -a"
+                                style="background: linear-gradient(135deg, #8BC34A 0%, #4CAF50 100%);"><i
+                                    class="fas fa-tractor"></i></div>
+                            <h2>Contact AgriConnect</h2>
+                            <p>We're here to support your farming journey!</p>
+                        </div>
+                        <ul class="contact-info-list -a">
+                            <li class="contact-info-item -a">
+                                <span class="icon -a"
+                                    style="background: linear-gradient(135deg, #8BC34A 0%, #4CAF50 100%);">📍</span>
+                                123 Green Fields, Kisan Nagar, AgriLand, 567890
+                            </li>
+                            <li class="contact-info-item -a">
+                                <span class="icon -a"
+                                    style="background: linear-gradient(135deg, #8BC34A 0%, #4CAF50 100%);">📞</span>
+                                +91 98765 43210
+                            </li>
+                            <li class="contact-info-item -a">
+                                <span class="icon -a"
+                                    style="background: linear-gradient(135deg, #8BC34A 0%, #4CAF50 100%);">✉️</span>
+                                contact@agriconnect.com
+                            </li>
+                            <li class="contact-info-item -a">
+                                <span class="icon -a"
+                                    style="background: linear-gradient(135deg, #8BC34A 0%, #4CAF50 100%);">⏰</span>
+                                Mon-Sat: 9:00 AM - 6:00 PM
+                            </li>
+                        </ul>
+                        <div class="wave-anim -a">
+                            <svg viewBox="0 0 500 50" preserveAspectRatio="none">
+                                <path d="M0,30 Q125,60 250,30 T500,30 V50 H0Z" fill="#8BC34A" opacity="0.5" />
+                                <path d="M0,40 Q130,20 250,40 T500,40 V50 H0Z" fill="#4CAF50" opacity="0.25" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="heartbeat -a" style="color: #FFC107;"><i class="fas fa-leaf"></i></div>
+                </section>
+            </section>
+
+            <section id="smart-farming" class="section">
+                <section class="services-section-c">
+                    <h2 class="services-title-c">Smart Farming Tools & Services</h2>
+                    <div class="services-grid-c">
+                        <div class="service-card-c">
+                            <img src="img/drone .avif" alt="Drone for crop monitoring" class="service-img-c">
+                            <div class="service-icon-c" style="background: #8BC34A;"><i class="fas fa-drone"></i></div>
+                            <h3>Drone Monitoring</h3>
+                            <p>Advanced drone services for precise crop health analysis and field mapping.</p>
+                        </div>
+                        <div class="service-card-c">
+                            <img src="img/Automated Irrigation.webp" alt="Automated irrigation system"
+                                class="service-img-c">
+                            <div class="service-icon-c" style="background: #8BC34A;"><i class="fas fa-water"></i></div>
+                            <h3>Automated Irrigation</h3>
+                            <p>Smart irrigation systems that optimize water usage based on soil moisture and weather.
+                            </p>
+                        </div>
+                        <div class="service-card-c">
+                            <img src="img/Soil Sensors.avif" alt="Soil sensor" class="service-img-c">
+                            <div class="service-icon-c" style="background: #8BC34A;"><i class="fas fa-microchip"></i>
+                            </div>
+                            <h3>Soil Sensors</h3>
+                            <p>Real-time soil data for nutrient levels, pH, and moisture to ensure optimal growth.</p>
+                        </div>
+                        <div class="service-card-c">
+                            <img src="img/Hydroponics & Aeroponics.webp" alt="Hydroponics setup" class="service-img-c">
+                            <div class="service-icon-c" style="background: #8BC34A;"><i class="fas fa-seedling"></i>
+                            </div>
+                            <h3>Hydroponics & Aeroponics</h3>
+                            <p>Modern soilless farming techniques for efficient and high-yield crop production.</p>
+                        </div>
+                        <div class="service-card-c">
+                            <img src="img/Precision Farming.webp" alt="Precision farming" class="service-img-c">
+                            <div class="service-icon-c" style="background: #8BC34A;"><i
+                                    class="fas fa-map-marker-alt"></i></div>
+                            <h3>Precision Farming</h3>
+                            <p>GPS-guided machinery and data analytics for optimized planting, fertilizing, and
+                                harvesting.</p>
+                        </div>
+                        <div class="service-card-c">
+                            <img src="img/Agricultural Robotics.avif" alt="Farm robot" class="service-img-c">
+                            <div class="service-icon-c" style="background: #8BC34A;"><i class="fas fa-robot"></i></div>
+                            <h3>Agricultural Robotics</h3>
+                            <p>Robotic solutions for tasks like weeding, harvesting, and planting, reducing manual
+                                labor.</p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section id="govt-schemes" class="section">
+                <h2 style="text-align: center; color: #4CAF50; margin-bottom: 30px;">Government Schemes & Support for
+                    Farmers</h2>
+                <div class="schemes-grid">
+                    <div class="scheme-card">
+                        <h3><i class="fas fa-hand-holding-usd"></i> PM-KISAN Scheme</h3>
+                        <p>Direct income support to all eligible farmer families across the country.</p>
+                        <a href="#" class="scheme-link">Learn More</a>
+                    </div>
+                    <div class="scheme-card">
+                        <h3><i class="fas fa-umbrella"></i> Pradhan Mantri Fasal Bima Yojana (PMFBY)</h3>
+                        <p>Provides comprehensive insurance cover against failure of crops, thereby helping in
+                            stabilizing the income of farmers.</p>
+                        <a href="#" class="scheme-link">Learn More</a>
+                    </div>
+                    <div class="scheme-card">
+                        <h3><i class="fas fa-tractor"></i> Subsidies on Farm Equipment</h3>
+                        <p>Financial assistance for purchasing modern agricultural machinery and implements.</p>
+                        <a href="#" class="scheme-link">Learn More</a>
+                    </div>
+                    <div class="scheme-card">
+                        <h3><i class="fas fa-graduation-cap"></i> Farmer Training Programs</h3>
+                        <p>Skill development and capacity building programs for farmers on modern farming techniques.
+                        </p>
+                        <a href="#" class="scheme-link">Learn More</a>
+                    </div>
+                    <div class="scheme-card">
+                        <h3><i class="fas fa-tint"></i> Micro Irrigation Fund (MIF)</h3>
+                        <p>Promotes micro-irrigation systems (drip and sprinkler) to enhance water use efficiency.</p>
+                        <a href="#" class="scheme-link">Learn More</a>
+                    </div>
+                    <div class="scheme-card">
+                        <h3><i class="fas fa-leaf"></i> Organic Farming Promotion</h3>
+                        <p>Support for farmers transitioning to organic farming, including certification and market
+                            linkage.</p>
+                        <a href="#" class="scheme-link">Learn More</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="market-prices" class="section">
+                <h2 style="text-align: center; color: #4CAF50; margin-bottom: 30px;">Daily Mandi Rates (Market Prices)
+                </h2>
+                <div class="market-price-dashboard">
+                    <div class="price-filter">
+                        <label for="cropSelect">Select Crop:</label>
+                        <select id="cropSelect">
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="maize">Maize</option>
+                            <option value="potato">Potato</option>
+                            <option value="onion">Onion</option>
+                        </select>
+                        <label for="locationSelect">Select Location:</label>
+                        <select id="locationSelect">
+                            <option value="delhi">Delhi</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="bengaluru">Bengaluru</option>
+                            <option value="hyderabad">Hyderabad</option>
+                        </select>
+                    </div>
+                    <table class="price-table">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Variety</th>
+                                <th>Min Price (₹/Quintal)</th>
+                                <th>Max Price (₹/Quintal)</th>
+                                <th>Modal Price (₹/Quintal)</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="priceTableBody">
+                            <!-- Data will be populated by JS -->
+                        </tbody>
+                    </table>
+                    <p class="price-disclaimer">*Prices are indicative and may vary by market and quality.</p>
+                </div>
+            </section>
+
+            <section id="farmer-stories" class="section">
+                <h2 style="text-align: center; color: #4CAF50; margin-bottom: 30px;">Farmer Success Stories</h2>
+                <article class="blog-card-b img-left-b new" id="story1">
+                    <div class="blog-img-b" style="background-image:url('img/blog\ 1.jpg');"
+                        aria-label="Farmer working in organic field"></div>
+                    <div class="blog-content-b">
+                        <h2>From Traditional to Organic: Ramesh's Journey</h2>
+                        <p>
+                            Ramesh, a farmer from rural Maharashtra, transformed his small plot of land from
+                            conventional farming to a thriving organic farm. Facing declining soil health and rising
+                            input costs, he embraced organic practices with the help of AgriConnect's training programs.
+                        </p>
+                        <p>
+                            His initial struggles with pest management and yield reduction were overcome through
+                            persistent learning and adopting natural solutions. Today, Ramesh's farm produces
+                            high-quality organic vegetables, fetching premium prices in urban markets. His success story
+                            inspires many in his village to adopt sustainable methods.
+                        </p>
+                        <ul>
+                            <li>Adopted organic certification for his farm.</li>
+                            <li>Increased income by 30% through premium organic produce.</li>
+                            <li>Improved soil fertility and biodiversity.</li>
+                            <li>Became a local mentor for aspiring organic farmers.</li>
+                        </ul>
+                        <span class="tag-b wellness-b">Organic Farming</span>
+                    </div>
+                </article>
+                <article class="blog-card-b img-right-b" id="story2">
+                    <div class="blog-content-b">
+                        <h2>Precision Farming Pioneer: Priya's Tech-Driven Success</h2>
+                        <p>
+                            Priya, a young agricultural graduate, returned to her family farm in Punjab with a vision to
+                            integrate technology. She implemented precision farming techniques, using drones for crop
+                            health monitoring and automated irrigation systems to conserve water.
+                        </p>
+                        <p>
+                            Her data-driven approach allowed her to optimize fertilizer application, detect diseases
+                            early, and manage water resources efficiently. Priya's farm now serves as a model for modern
+                            agriculture, demonstrating how technology can significantly boost productivity and
+                            sustainability.
+                        </p>
+                        <ol>
+                            <li>Implemented drone-based crop health analysis.</li>
+                            <li>Reduced water consumption by 25% with smart irrigation.</li>
+                            <li>Achieved a 15% increase in crop yield.</li>
+                            <li>Showcased the potential of tech in small-scale farming.</li>
+                        </ol>
+                        <span class="tag-b heart-b">Smart Farming</span>
+                    </div>
+                    <div class="blog-img-b" style="background-image:url('img/blog\ 2.webp');"
+                        aria-label="Farmer using tablet in field"></div>
+                </article>
+                <article class="blog-card-b img-left-b" id="story3">
+                    <div class="blog-img-b" style="background-image:url('img/blog\ 3.jpeg');"
+                        aria-label="Farmer with diverse crops"></div>
+                    <div class="blog-content-b">
+                        <h2>Diversification & Resilience: Sanjay's Mixed Farming Model</h2>
+                        <p>
+                            Sanjay, from Karnataka, diversified his farm beyond traditional rice cultivation. He
+                            integrated horticulture, poultry, and fish farming, creating a resilient mixed-farming
+                            ecosystem. This approach helped him mitigate risks associated with single-crop dependency
+                            and ensure year-round income.
+                        </p>
+                        <p>
+                            His innovative model utilizes waste from one component as input for another, promoting
+                            circular economy principles. Sanjay's farm is a testament to how diversification can lead to
+                            greater stability and profitability for small and marginal farmers.
+                        </p>
+                        <ul>
+                            <li>Successfully integrated crops, livestock, and aquaculture.</li>
+                            <li>Ensured consistent income streams throughout the year.</li>
+                            <li>Reduced waste and improved resource utilization.</li>
+                            <li>Inspired local farmers to explore mixed farming.</li>
+                        </ul>
+                        <span class="tag-b pediatric-b">Farm Diversification</span>
+                    </div>
+                </article>
+            </section>
+
+        </main>
+        <div class="ai"><button class="ai-btn"><a href="AI.html"><img src="img/agricultural ai.png"
+                        alt="AI Assistant"></a></button></div>
+        <footer class="footer">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <p class="footer-tagline">Empowering Farmers, Growing Futures</p>
+                    <div class="footer-social">
+                        <div class="footer-social-title"><span>Follow us:</span></div>
+                        <div class="king-a">
+                            <a class="footer-social-link" href="https://www.facebook.com/" aria-label="Facebook"><img
+                                    src="img/facebook.svg" height="45px " width="45px" alt="img unav"></a>
+                            <a class="footer-social-link" href="https://www.linkedin.com/login"
+                                aria-label="LinkedIn"><img src="img/linkdin.svg" height="45px " width="45px" alt=""></a>
+                            <a class="footer-social-link" href="https://www.instagram.com/" aria-label="Instagram"><img
+                                    src="img/instagram.svg" height="45px " width="45px" alt=""></a>
+                            <a class="footer-social-link" href="https://www.youtube.com/" aria-label="YouTube"><img
+                                    src="img/youtube.svg" height="45px " width="45px" alt=""></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><span>About Us</span></li>
+                            <li><span>Find Products</span></li>
+                            <li><span>List Produce</span></li>
+                            <li><span>Agri-Experts</span></li>
+                            <li><span>Farm Checkups</span></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Farmer Support</h4>
+                        <ul>
+                            <li><span>Govt. Schemes</span></li>
+                            <li><span>Market Prices</span></li>
+                            <li><span>Weather Forecast</span></li>
+                            <li><span>Training Programs</span></li>
+                            <li><span>Contact Us</span></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><span>Privacy Policy</span></li>
+                            <li><span>Terms of Service</span></li>
+                            <li><span>FAQs</span></li>
+                            <li><span>Farmer Stories</span></li>
+                            <li><span>Agri News</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> 1800-AGRI-PRO</p>
+                    <p><i class="fas fa-envelope"></i> info@agriconnect.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> All India Network</p>
+                    <form class="footer-newsletter">
+                        <label for="newsletter-email">Subscribe to Newsletter:</label>
+                        <div class="footer-newsletter-row">
+                            <input type="email" id="newsletter-email" placeholder="Your email" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 AgriConnect. All Rights Reserved.</p>
+                <p class="footer-powered">Powered by <span class="footer-powered-name">AgriTech Solutions</span></p>
+            </div>
+        </footer>
+        <script src="agri.js"></script>
+        <script src="wheter.js"></script>
+</body>
+
+</html>

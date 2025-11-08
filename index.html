@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Track Your Farm Product — Welcome</title>
+
+  <!-- Tailwind CDN for quick prototyping -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: small Tailwind config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            farmGreen: '#1F6F3A',
+            farmYellow: '#F6C84C'
+          },
+          fontFamily: {
+            display: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Make sure hero text is readable on all screen sizes */
+    .hero-bg {
+      background-image: url('/img/WELCOME2.webp');
+      /* Replace above URL with your own background image if desired */
+    }
+  </style>
+</head>
+
+<body class="antialiased text-slate-800">
+
+  <!-- HERO / WELCOME PAGE -->
+  <header class="hero-bg bg-cover bg-center min-h-screen flex flex-col">
+    <!-- top nav -->
+    <nav class="flex items-center justify-between p-6 lg:px-12">
+      <div class="flex items-center gap-3">
+        <!-- Simple logo -->
+        <div class="h-10 w-10 rounded-md bg-white/80 flex items-center justify-center shadow">
+          <!-- leaf icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M12 3C7 3 4 8 4 12c0 4 3 9 8 9s8-5 8-9c0-4-3-9-8-9z" />
+          </svg>
+        </div>
+        <span class="font-semibold text-white drop-shadow-md">Agriconnect</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-6">
+
+
+        <div class="flex items-center gap-3">
+          <a href="/login1.html" class="text-sm bg-white/20 text-white px-3 py-1.5 rounded-md hover:bg-white/30">Sign in</a>
+          <a href="/login1.html"
+            class="hidden sm:inline-block text-sm bg-white text-farmGreen font-medium px-4 py-2 rounded-md shadow">Get
+            Started</a>
+        </div>
+    </nav>
+
+    <!-- overlay to improve readability -->
+    <div class="flex-1 flex items-center justify-center px-6 lg:px-24">
+      <div class="w-full max-w-5xl text-center relative">
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/40 rounded-xl pointer-events-none">
+        </div>
+
+        <main class="relative z-10 py-12">
+          <h1
+            class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight font-display drop-shadow-lg">
+            TRACK YOUR FARM PRODUCT
+            <span class="block text-farmYellow mt-2">FROM FARM TO MARKET</span>
+          </h1>
+
+          <p class="mt-6 text-white/90 max-w-3xl mx-auto text-sm sm:text-base">
+            From Soil to Sale, Empowering Every Harvest with Digital Precision.
+            We bridge the gap between farmers and markets through real-time tracking, transparent pricing, and smart
+            logistics—transforming post-harvest losses into lasting profits and building a fairer, more efficient future
+            for Indian agriculture
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row sm:justify-center gap-4">
+            <a href="/login1.html"
+              class="inline-flex items-center justify-center gap-2 bg-white text-farmGreen font-medium px-6 py-3 rounded-lg shadow hover:scale-105 transform transition">
+              <!-- cart/track icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M3 7h2l.4 2M7 7h10l3 8H8L7 7zm0 0L5 4H2" />
+              </svg>
+              Get Started
+            </a>
+
+            <a href="#demo"
+              class="inline-flex items-center justify-center gap-2 border border-white/60 text-white/95 px-6 py-3 rounded-lg hover:bg-white/10 transition">
+              Watch demo
+            </a>
+          </div>
+
+          <!-- small stats / trust strip -->
+          <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+            <div class="bg-white/10 rounded-lg p-4">
+              <div class="text-white text-sm font-semibold">Farmers onboard</div>
+              <div class="text-white text-2xl font-bold">---</div>
+            </div>
+            <div class="bg-white/10 rounded-lg p-4">
+              <div class="text-white text-sm font-semibold">Shipments tracked</div>
+              <div class="text-white text-2xl font-bold">---</div>
+            </div>
+            <div class="bg-white/10 rounded-lg p-4">
+              <div class="text-white text-sm font-semibold">Markets reached</div>
+              <div class="text-white text-2xl font-bold">---</div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- footer CTA -->
+    <footer class="py-6 lg:py-8">
+      <div class="max-w-6xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-white/90 text-sm">© <span id="year"></span> AgriTrace — Transparency for every harvest.</div>
+        <div class="flex items-center gap-3">
+          <a href="#privacy" class="text-white/80 text-sm hover:text-white">Privacy</a>
+          <a href="#terms" class="text-white/80 text-sm hover:text-white">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </header>
+
+  <!-- small script bits -->
+  <script>
+    // set year dynamically
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
